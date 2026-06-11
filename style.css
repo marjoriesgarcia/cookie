@@ -1,0 +1,912 @@
+/**
+ * ============================================
+ * ESTILOS CSS - APLICAÇÃO DIDÁTICA DE COOKIES
+ * Tema: Marrom e Branco com Cookies Decorativas
+ * ============================================
+ */
+
+/* ========== RESET E CONFIGURAÇÃO GERAL ========== */
+
+* {
+    /* Remove margens padrão de todos os elementos */
+    margin: 0;
+    /* Remove preenchimento padrão de todos os elementos */
+    padding: 0;
+    /* Box model: inclui padding e border no cálculo de tamanho */
+    box-sizing: border-box;
+}
+
+/* ========== ESTILO DO BODY ========== */
+
+body {
+    /* Font stack: usar fonts modernas do sistema */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Gradiente linear: transição suave de cores marrom */
+    background: linear-gradient(135deg, #F5F1E8 0%, #E8DCC8 100%);
+    /* Altura mínima: cobre toda a viewport mesmo com pouco conteúdo */
+    min-height: 100vh;
+    /* Espaçamento interno */
+    padding: 20px;
+    /* Posicionamento relativo: referência para elementos filhos absolutos */
+    position: relative;
+    /* Esconde overflow horizontal (imagens grandes) */
+    overflow-x: hidden;
+}
+
+/* ========== COOKIES DECORATIVAS FLUTUANTES ========== */
+
+/* Primeira cookie flutuante (canto superior esquerdo) */
+body::before {
+    /* Content: emoji cookie para decoração */
+    content: '🍪';
+    /* Posicionamento fixo: fica no mesmo lugar ao rolar */
+    position: fixed;
+    /* Tamanho do texto: grande para destaque */
+    font-size: 80px;
+    /* Transparência: 15% (visível mas não intrusiva) */
+    opacity: 0.15;
+    /* Posição no topo: 10% da altura da viewport */
+    top: 10%;
+    /* Posição à esquerda: 5% da largura */
+    left: 5%;
+    /* Z-index negativo: fica atrás de todo conteúdo */
+    z-index: -1;
+    /* Animação: movimento suave e contínuo */
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Segunda cookie flutuante (canto inferior direito) */
+body::after {
+    content: '🍪';
+    position: fixed;
+    font-size: 100px;
+    opacity: 0.12;
+    bottom: 10%;
+    right: 5%;
+    z-index: -1;
+    /* Animação com reversão: move ao contrário da primeira */
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+/* Animação de flutuação: movimento suave para cima e para baixo */
+@keyframes float {
+    /* Inicio e fim: sem movimento */
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+    }
+    /* Meio: move 20px para cima e rotaciona ligeiramente */
+    50% { 
+        transform: translateY(20px) rotate(5deg); 
+    }
+}
+
+/* Terceira cookie flutuante (lado direito, meio) */
+html::before {
+    content: '🍪';
+    position: fixed;
+    font-size: 60px;
+    opacity: 0.13;
+    top: 25%;
+    right: 10%;
+    z-index: -1;
+    /* Delay de 1s: inicia a animação depois de 1 segundo */
+    animation: float 7s ease-in-out infinite 1s;
+}
+
+/* Quarta cookie flutuante (lado esquerdo, embaixo) */
+html::after {
+    content: '🍪';
+    position: fixed;
+    font-size: 70px;
+    opacity: 0.11;
+    bottom: 25%;
+    left: 8%;
+    z-index: -1;
+    /* Delay de 2s: sincronização escalonada */
+    animation: float 9s ease-in-out infinite 2s;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* ========== CONTAINER PRINCIPAL ========== */
+
+.container {
+    /* Largura máxima: centraliza e limita o conteúdo */
+    max-width: 900px;
+    /* Centraliza o container na página */
+    margin: 0 auto;
+    /* Fundo branco para contraste */
+    background: white;
+    /* Cantos arredondados */
+    border-radius: 20px;
+    /* Sombra dupla: profundidade e suavidade */
+    box-shadow: 0 25px 70px rgba(107, 83, 68, 0.2), 0 5px 20px rgba(107, 83, 68, 0.1);
+    /* Remove conteúdo que ultrapassa as bordas */
+    overflow: hidden;
+    /* Borda sutil em tom marrom claro */
+    border: 2px solid #D4C5B3;
+    /* Blur effect (efeito de vidro fosco - suporte limitado) */
+    backdrop-filter: blur(10px);
+}
+
+/* ========== HEADER (CABEÇALHO) ========== */
+
+header {
+    /* Gradiente: transição de marrom escuro para claro */
+    background: linear-gradient(135deg, #8B6F47 0%, #A0826D 100%);
+    /* Texto em branco */
+    color: white;
+    /* Espaçamento generoso */
+    padding: 50px 40px;
+    /* Centraliza o texto */
+    text-align: center;
+    /* Posicionamento relativo para pseudo-elementos */
+    position: relative;
+    /* Esconde elementos que ultrapassam */
+    overflow: hidden;
+}
+
+/* Cookie girando decorativa (canto superior direito do header) */
+header::before {
+    content: '🍪';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.1;
+    top: -20px;
+    right: 20px;
+    /* Rotação contínua */
+    animation: rotate 20s linear infinite;
+}
+
+/* Cookie girando decorativa (canto inferior esquerdo do header) */
+header::after {
+    content: '🍪';
+    position: absolute;
+    font-size: 100px;
+    opacity: 0.1;
+    bottom: -20px;
+    left: 20px;
+    /* Rotação reversa para variedade */
+    animation: rotate 20s linear infinite reverse;
+}
+
+/* Animação de rotação contínua */
+@keyframes rotate {
+    /* Inicio: sem rotação */
+    from { transform: rotate(0deg); }
+    /* Fim: rotação completa (360 graus) */
+    to { transform: rotate(360deg); }
+}
+
+/* ========== ANIMAÇÕES PRINCIPAIS ========== */
+
+/* Animação de deslize para baixo */
+@keyframes slideDown {
+    /* Inicio: invisível e 20px acima */
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    /* Fim: visível e posição normal */
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação de aparecimento suave */
+@keyframes fadeIn {
+    /* Inicio: invisível */
+    from {
+        opacity: 0;
+    }
+    /* Fim: visível */
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========== TÍTULOS (H1, H2, H3) ========== */
+
+/* Título principal do header */
+header h1 {
+    font-size: 2.8em;
+    margin-bottom: 12px;
+    /* Aplica a animação de deslize */
+    animation: slideDown 0.6s ease;
+    /* Posicionamento relativo: fica acima das decorações */
+    position: relative;
+    z-index: 1;
+    /* Peso da fonte: mais forte */
+    font-weight: 700;
+    /* Espaçamento negativo entre letras para compactação */
+    letter-spacing: -0.5px;
+}
+
+/* Subtítulo do header */
+.subtitle {
+    font-size: 1.15em;
+    opacity: 0.95;
+    animation: fadeIn 0.8s ease;
+    position: relative;
+    z-index: 1;
+    /* Peso da fonte: mais leve */
+    font-weight: 300;
+    /* Espaçamento entre letras */
+    letter-spacing: 0.5px;
+}
+
+/* Decorações de cookies no header */
+.header-decorations {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+    position: relative;
+    z-index: 0;
+}
+
+/* Cookies que fazem bounce */
+.decoration-left,
+.decoration-right {
+    font-size: 40px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* Cookie direita com delay no início */
+.decoration-right {
+    animation: bounce 2s ease-in-out infinite 0.3s;
+}
+
+/* Animação de pulo */
+@keyframes bounce {
+    /* Início e fim: posição normal */
+    0%, 100% { transform: translateY(0); }
+    /* Meio: pula 10px para cima */
+    50% { transform: translateY(-10px); }
+}
+
+section {
+    padding: 40px;
+    border-bottom: 1px solid #E8DCC8;
+    position: relative;
+}
+
+section:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, #8B6F47 0%, #A0826D 50%, #8B6F47 100%);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+/* ========== TÍTULOS DAS SEÇÕES ========== */
+
+/* Título secundário (h2): seções principais */
+h2 {
+    /* Cor marrom principal */
+    color: #8B6F47;
+    margin-bottom: 25px;
+    font-size: 1.9em;
+    /* Flex: alinha o título com o emoji em linha */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* Borda inferior: separador visual */
+    border-bottom: 2px solid #D4C5B3;
+    padding-bottom: 15px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+/* Título terciário (h3): títulos dentro de boxes */
+h3 {
+    /* Cor marrom mais escuro */
+    color: #6B5344;
+    margin-bottom: 18px;
+    font-size: 1.25em;
+    font-weight: 600;
+}
+
+/* ========== SEÇÃO DE INFORMAÇÕES ========== */
+
+/* Seção de informações com fundo gradiente */
+.info-section {
+    background: linear-gradient(135deg, #F5F1E8 0%, #EBE2D1 100%);
+    border-left: 3px solid #8B6F47;
+}
+
+/* Parágrafos dentro da seção de informações */
+.info-content p {
+    line-height: 1.85;
+    color: #4A3728;
+    margin-bottom: 22px;
+    font-size: 1.07em;
+    letter-spacing: 0.2px;
+}
+
+/* Caixas de informação com efeito hover */
+.info-box {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    margin: 18px 0;
+    border-left: 4px solid #A0826D;
+    box-shadow: 0 3px 10px rgba(107, 83, 68, 0.08);
+    transition: all 0.3s ease;
+}
+
+/* Efeito hover: aumenta sombra ao passar mouse */
+.info-box:hover {
+    box-shadow: 0 5px 15px rgba(107, 83, 68, 0.12);
+}
+
+.info-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Item de lista dentro das caixas de informação */
+.info-box li {
+    padding: 10px 0;
+    color: #6B5344;
+    line-height: 1.7;
+    border-bottom: 1px solid #E8DCC8;
+    transition: all 0.2s ease;
+    letter-spacing: 0.2px;
+}
+
+/* Efeito hover nos itens de lista: destaca e desloca */
+.info-box li:hover {
+    color: #8B6F47;
+    padding-left: 5px;
+}
+
+/* Remove borda do último item */
+.info-box li:last-child {
+    border-bottom: none;
+}
+
+/* ========== SEÇÃO DE AÇÃO (FORMULÁRIO) ========== */
+
+.action-section {
+    background: white;
+    position: relative;
+}
+
+/* Linha separadora gradiente ao final de cada seção de ação */
+.action-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D4C5B3, transparent);
+}
+
+/* Container do formulário */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Linha de inputs (cada linha tem até 2 campos) */
+.input-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+/* Campo individual de formulário */
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Label (rótulo) do campo */
+.form-field label {
+    font-weight: 600;
+    color: #6B5344;
+    margin-bottom: 10px;
+    font-size: 0.98em;
+    letter-spacing: 0.2px;
+}
+
+/* Input (campo de entrada) */
+.form-field input {
+    padding: 14px 16px;
+    border: 1.5px solid #D4C5B3;
+    border-radius: 10px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    background: #FFFBF5;
+}
+
+/* Input ao ganhar foco */
+.form-field input:focus {
+    outline: none;
+    /* Borda muda para marrom quando ativo */
+    border-color: #8B6F47;
+    /* Sombra suave ao redor */
+    box-shadow: 0 0 0 4px rgba(139, 111, 71, 0.08);
+    /* Fundo branco puro quando ativo */
+    background: white;
+}
+
+/* ========== BOTÕES (BUTTONS) ========== */
+
+.btn {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.01em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 8px rgba(107, 83, 68, 0.15);
+}
+
+/* Botão primário: ação principal (criar cookie) */
+.btn-primary {
+    background: linear-gradient(135deg, #8B6F47 0%, #A0826D 100%);
+    color: white;
+    width: 100%;
+}
+
+/* Efeito hover do botão primário */
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(139, 111, 71, 0.25);
+}
+
+/* Efeito ao clicar */
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+/* Botão secundário: ações auxiliares */
+.btn-secondary {
+    background: #8B6F47;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #6B5344;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 111, 71, 0.25);
+}
+
+/* Botão de perigo: deletar */
+.btn-danger {
+    background: #C8845C;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #B07346;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(200, 132, 92, 0.25);
+}
+
+/* Variação pequena do botão para ações compactas */
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.87em;
+    letter-spacing: 0.2px;
+}
+
+/* ========== COOKIES LIST (LISTA DE COOKIES) ========== */
+
+.cookies-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+/* Grid que exibe os cookies */
+.cookies-list {
+    display: grid;
+    gap: 16px;
+}
+
+/* Item individual de cookie */
+.cookie-item {
+    background: linear-gradient(135deg, #FFFBF5 0%, #F5F1E8 100%);
+    border: 1.5px solid #D4C5B3;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(107, 83, 68, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Cookie decorativa no background do item */
+.cookie-item::before {
+    content: '🍪';
+    position: absolute;
+    font-size: 50px;
+    opacity: 0.08;
+    right: -10px;
+    top: -10px;
+}
+
+/* Efeito hover no item de cookie */
+.cookie-item:hover {
+    border-color: #A0826D;
+    box-shadow: 0 8px 24px rgba(139, 111, 71, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Container com informações do cookie */
+.cookie-info {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+/* Nome do cookie (título em marrom) */
+.cookie-name {
+    font-weight: 700;
+    color: #8B6F47;
+    font-size: 1.15em;
+    margin-bottom: 8px;
+    word-break: break-all;
+    letter-spacing: -0.3px;
+}
+
+/* Valor do cookie (em caixa com borda esquerda) */
+.cookie-value {
+    color: #6B5344;
+    margin: 8px 0;
+    word-break: break-all;
+    font-family: 'Courier New', monospace;
+    background: white;
+    padding: 10px;
+    border-radius: 6px;
+    border-left: 3px solid #A0826D;
+    font-size: 0.95em;
+}
+
+/* Informação de expiração do cookie */
+.cookie-expires {
+    font-size: 0.93em;
+    color: #8B6F47;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* Container com botões de ação do cookie */
+.cookie-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Botão de edição (não implementado ainda) */
+.btn-edit {
+    background: #A0826D;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #8B6F47;
+}
+
+/* Botão de deleção do cookie */
+.btn-delete {
+    background: #C8845C;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #B07346;
+}
+
+/* ========== MENSAGEM VAZIA ========== */
+
+/* Mensagem quando não há cookies armazenados */
+.empty-message {
+    text-align: center;
+    color: #A0826D;
+    padding: 35px;
+    font-style: italic;
+    font-size: 1.08em;
+    background: linear-gradient(135deg, rgba(139, 111, 71, 0.02) 0%, rgba(160, 130, 109, 0.02) 100%);
+    border-radius: 10px;
+    border: 1.5px dashed #D4C5B3;
+    letter-spacing: 0.2px;
+}
+
+/* ========== EXEMPLOS PRÁTICOS ========== */
+
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+/* Botão de exemplo pré-configurado */
+.example-btn {
+    padding: 22px;
+    border: 1.5px solid #8B6F47;
+    border-radius: 12px;
+    background: white;
+    color: #8B6F47;
+    font-size: 1.01em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(139, 111, 71, 0.08);
+}
+
+/* Texto pequeno dos exemplos (duração) */
+.example-btn small {
+    font-size: 0.78em;
+    color: #A0826D;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+}
+
+/* Efeito hover: transforma em botão preenchido */
+.example-btn:hover {
+    background: linear-gradient(135deg, #8B6F47 0%, #A0826D 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139, 111, 71, 0.2);
+}
+
+/* ========== CAIXA DE CÓDIGO ========== */
+
+.code-box {
+    background: #3E3E3E;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 18px 0;
+    border-left: 4px solid #8B6F47;
+    box-shadow: 0 4px 12px rgba(107, 83, 68, 0.2);
+    transition: all 0.3s ease;
+}
+
+.code-box:hover {
+    box-shadow: 0 6px 16px rgba(107, 83, 68, 0.25);
+}
+
+/* Título da caixa de código */
+.code-box h3 {
+    color: #D4A574;
+    margin-top: 0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Código dentro da caixa */
+.code-box code {
+    color: #C8D9A8;
+    font-family: 'Courier New', monospace;
+    font-size: 0.93em;
+    line-height: 1.7;
+}
+
+/* Preformatado para preservar espaçamento */
+.code-box pre {
+    margin: 0;
+    overflow-x: auto;
+}
+
+/* ========== CONSOLE DE SAÍDA ========== */
+
+.console-output {
+    background: #2D2D2D;
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(107, 83, 68, 0.2);
+}
+
+/* Header do console */
+.console-header {
+    background: #4A3728;
+    color: #D4A574;
+    padding: 16px 20px;
+    font-weight: 600;
+    border-bottom: 3px solid #8B6F47;
+    letter-spacing: 0.3px;
+    font-size: 0.99em;
+}
+
+/* Conteúdo do console (exibe document.cookie) */
+.console-text {
+    color: #C8D9A8;
+    font-family: 'Courier New', monospace;
+    font-size: 0.93em;
+    padding: 18px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* ========== NOTIFICAÇÕES (ALERTS) ========== */
+
+/* Container de notificação flutuante */
+.notification {
+    /* Posição fixa: fica no mesmo lugar ao rolar */
+    position: fixed;
+    /* Posição no topo-direito */
+    top: 20px;
+    right: 20px;
+    padding: 16px 24px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    /* Animação de entrada */
+    animation: slideInRight 0.3s ease;
+    /* Fica acima de todo conteúdo */
+    z-index: 1000;
+    max-width: 320px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.2px;
+}
+
+/* Notificação de sucesso */
+.notification.success {
+    background: #8B6F47;
+}
+
+/* Notificação de erro */
+.notification.error {
+    background: #C8845C;
+}
+
+/* Notificação de informação */
+.notification.info {
+    background: #A0826D;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ========== FOOTER ========== */
+
+/* Rodapé com mensagem educativa */
+footer {
+    /* Gradiente marrom para criar consistência */
+    background: linear-gradient(135deg, #8B6F47 0%, #A0826D 100%);
+    /* Espaçamento interno */
+    padding: 30px 40px;
+    /* Texto centralizado */
+    text-align: center;
+    /* Cor branca para contraste */
+    color: white;
+    /* Borda superior de separação */
+    border-top: 2px solid #6B5344;
+    /* Fonte destacada */
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    font-size: 0.99em;
+}
+
+/* ========== MEDIA QUERIES - RESPONSIVO ========== */
+
+/* Breakpoint para tablets e telas médias (até 768px) */
+@media (max-width: 768px) {
+    /* Header com espaçamento reduzido */
+    header {
+        padding: 40px 30px;
+    }
+
+    /* Título reduzido para tablets */
+    header h1 {
+        font-size: 2em;
+    }
+
+    /* Seções com padding menor */
+    section {
+        padding: 30px;
+    }
+
+    /* Inputs em coluna única (um por linha) */
+    .input-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Grid de exemplos em 2 colunas */
+    .examples-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Item de cookie em coluna (info acima, botões abaixo) */
+    .cookie-item {
+        flex-direction: column;
+    }
+
+    /* Botões do cookie ocupam toda largura */
+    .cookie-actions {
+        width: 100%;
+    }
+
+    /* Notificação se adapta à tela */
+    .notification {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+    }
+}
+
+/* Breakpoint para celulares e telas pequenas (até 480px) */
+@media (max-width: 480px) {
+    /* Body com menos padding */
+    body {
+        padding: 10px;
+    }
+
+    /* Seções mais compactas */
+    section {
+        padding: 24px;
+    }
+
+    /* Header com espaçamento mínimo */
+    header {
+        padding: 35px 20px;
+    }
+
+    /* Título ainda menor para celulares */
+    header h1 {
+        font-size: 1.7em;
+    }
+
+    /* Grid de exemplos em 1 coluna */
+    .examples-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Botões menores */
+    .btn {
+        font-size: 0.93em;
+        padding: 11px 18px;
+    }
+
+    /* Bordas menos arredondadas para melhor uso de espaço */
+    .container {
+        border-radius: 15px;
+    }
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- Documento HTML5 - Define este arquivo como HTML5 moderno -->
+<html lang="pt-BR">
+<!-- Idioma da página configurado como Português Brasileiro -->
+<head>
+    <!-- Cabeçalho da página - Metadados e links de recursos -->
+    <meta charset="UTF-8">
+    <!-- Define codificação UTF-8 para suportar caracteres especiais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Responsividade: adapta a página para diferentes tamanhos de tela -->
+    <title>Aplicação Didática de Cookies</title>
+    <!-- Título da página que aparece na aba do navegador -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Importa o arquivo CSS com todos os estilos visuais -->
+</head>
+<body>
+    <!-- Corpo da página - Onde todo o conteúdo visível fica -->
+    <div class="container">
+        <!-- Container principal que centraliza e limita a largura do conteúdo -->
+        <header>
+            <!-- Cabeçalho da página com título e descrição -->
+            <h1>🍪 Entendendo Cookies em JavaScript</h1>
+            <!-- Título principal com emoji de cookie -->
+            <p class="subtitle">Aplicação Interativa para Aprender sobre Cookies</p>
+            <!-- Subtítulo descritivo -->
+            <div class="header-decorations">
+                <!-- Container para decorações de cookies flutuantes no header -->
+                <span class="decoration-left">🍪</span>
+                <!-- Cookie decorativa esquerda com animação bounce -->
+                <span class="decoration-right">🍪</span>
+                <!-- Cookie decorativa direita com animação bounce -->
+            </div>
+        </header>
+
+        <!-- Seção Informativa: Conceitos sobre Cookies -->
+        <section class="info-section">
+            <h2>O que são Cookies?</h2>
+            <!-- Título da seção informativa -->
+            <div class="info-content">
+                <!-- Container para conteúdo informativo -->
+                <p>
+                    <!-- Parágrafo explicativo sobre cookies -->
+                    <strong>Cookies</strong> são pequenos arquivos de dados armazenados no navegador do usuário. 
+                    Eles são enviados automaticamente ao servidor em cada requisição HTTP e permitem que 
+                    o navegador "lembre" de informações do usuário.
+                </p>
+                <div class="info-box">
+                    <!-- Caixa com informações sobre características dos cookies -->
+                    <h3>📋 Características dos Cookies:</h3>
+                    <!-- Subtítulo da seção de características -->
+                    <ul>
+                        <!-- Lista não ordenada de características -->
+                        <li><strong>Limite de tamanho:</strong> ~4KB por cookie</li>
+                        <li><strong>Persistência:</strong> Podem durar dias, meses ou anos</li>
+                        <li><strong>Domínio:</strong> Associados a um domínio específico</li>
+                        <li><strong>Privacidade:</strong> Podem ser lidos apenas pelo domínio que os criou</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <!-- Caixa com informações sobre usos comuns de cookies -->
+                    <h3>🎯 Usos Comuns:</h3>
+                    <!-- Subtítulo da seção de usos -->
+                    <ul>
+                        <!-- Lista não ordenada de usos comuns -->
+                        <li>Autenticação de usuários</li>
+                        <li>Preferências do usuário (tema, idioma)</li>
+                        <li>Rastreamento de comportamento</li>
+                        <li>Análise de tráfego</li>
+                        <li>Personalização de conteúdo</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Ação: Formulário para Criar Cookies -->
+        <section class="action-section">
+            <h2>🆕 Criar um Cookie</h2>
+            <!-- Título da seção de criação de cookies -->
+            <div class="form-group">
+                <!-- Container do formulário -->
+                <div class="input-row">
+                    <!-- Linha de inputs com 2 campos -->
+                    <div class="form-field">
+                        <!-- Campo de input para o nome do cookie -->
+                        <label for="cookieName">Nome do Cookie:</label>
+                        <!-- Label identificando o campo de nome -->
+                        <input type="text" id="cookieName" placeholder="Ex: usuário, tema, linguagem">
+                        <!-- Input de texto para digitar o nome do cookie -->
+                    </div>
+                    <div class="form-field">
+                        <!-- Campo de input para o valor do cookie -->
+                        <label for="cookieValue">Valor:</label>
+                        <!-- Label identificando o campo de valor -->
+                        <input type="text" id="cookieValue" placeholder="Ex: João Silva, dark-mode, pt-BR">
+                        <!-- Input de texto para digitar o valor do cookie -->
+                    </div>
+                </div>
+                <div class="input-row">
+                    <!-- Segunda linha de inputs com 2 campos -->
+                    <div class="form-field">
+                        <!-- Campo de input para dias de expiração -->
+                        <label for="cookieDays">Dias de Expiração:</label>
+                        <!-- Label identificando o campo de expiração -->
+                        <input type="number" id="cookieDays" value="7" min="1" max="365">
+                        <!-- Input numérico: valor padrão 7, mínimo 1, máximo 365 -->
+                    </div>
+                    <div class="form-field">
+                        <!-- Campo de input para o caminho do cookie -->
+                        <label for="cookiePath">Caminho:</label>
+                        <!-- Label identificando o campo de caminho -->
+                        <input type="text" id="cookiePath" value="/" placeholder="/">
+                        <!-- Input de texto: caminho padrão "/" -->
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="criarCookie()">
+                    <!-- Botão principal que chama função criarCookie() ao clicar -->
+                    ➕ Criar Cookie
+                    <!-- Texto do botão com emoji -->
+                </button>
+            </div>
+        </section>
+
+        <!-- Seção de Gerenciamento: Lista de Cookies Armazenados -->
+        <section class="action-section">
+            <h2>📦 Cookies Armazenados</h2>
+            <!-- Título da seção de cookies armazenados -->
+            <div class="cookies-actions">
+                <!-- Container com botões de ação para os cookies -->
+                <button class="btn btn-secondary" onclick="atualizarListaCookies()">
+                    <!-- Botão para atualizar a lista de cookies -->
+                    🔄 Atualizar
+                    <!-- Texto com emoji de atualizar -->
+                </button>
+                <button class="btn btn-danger" onclick="limparTodosCookies()">
+                    <!-- Botão para limpar todos os cookies -->
+                    🗑️ Limpar Tudo
+                    <!-- Texto com emoji de lixo -->
+                </button>
+            </div>
+            <div id="cookiesList" class="cookies-list">
+                <!-- Container onde a lista de cookies será renderizada dinamicamente -->
+                <p class="empty-message">Nenhum cookie armazenado ainda. Crie um novo!</p>
+                <!-- Mensagem inicial que aparece quando não há cookies -->
+            </div>
+        </section>
+
+        <!-- Seção de Exemplos: Cookies Pré-configurados -->
+        <section class="action-section">
+            <h2>💡 Exemplos Práticos</h2>
+            <!-- Título da seção de exemplos -->
+            <div class="examples-grid">
+                <!-- Grid com 4 botões de exemplo -->
+                <button class="example-btn" onclick="criarCookieExemplo('usuario', 'João Silva', 30)">
+                    <!-- Botão que cria cookie de usuário ao clicar -->
+                    👤 Usuário<br><small>(30 dias)</small>
+                    <!-- Texto do botão com emoji e duração -->
+                </button>
+                <button class="example-btn" onclick="criarCookieExemplo('tema', 'dark', 365)">
+                    <!-- Botão que cria cookie de tema ao clicar -->
+                    🌙 Tema Dark<br><small>(365 dias)</small>
+                    <!-- Texto do botão com emoji e duração -->
+                </button>
+                <button class="example-btn" onclick="criarCookieExemplo('idioma', 'pt-BR', 90)">
+                    <!-- Botão que cria cookie de idioma ao clicar -->
+                    🌐 Idioma<br><small>(90 dias)</small>
+                    <!-- Texto do botão com emoji e duração -->
+                </button>
+                <button class="example-btn" onclick="criarCookieExemplo('notificacoes', 'ativadas', 7)">
+                    <!-- Botão que cria cookie de notificações ao clicar -->
+                    🔔 Notificações<br><small>(7 dias)</small>
+                    <!-- Texto do botão com emoji e duração -->
+                </button>
+            </div>
+        </section>
+
+        <!-- Seção Informativa: Sintaxe JavaScript -->
+        <section class="info-section">
+            <h2>💻 Sintaxe de Cookies em JavaScript</h2>
+            <!-- Título da seção de sintaxe -->
+            <div class="code-box">
+                <!-- Caixa com código de exemplo de criar cookie -->
+                <h3>Criar um Cookie:</h3>
+                <!-- Subtítulo da seção -->
+                <pre><code>document.cookie = "nome=valor; max-age=86400; path=/";
+// ou com expiração em data:
+document.cookie = "nome=valor; expires=Sun, 1 Jan 2025 00:00:00 UTC; path=/";</code></pre>
+                <!-- Código pré-formatado mostrando sintaxe de criação -->
+            </div>
+            <div class="code-box">
+                <!-- Caixa com código de exemplo de ler cookies -->
+                <h3>Ler Cookies:</h3>
+                <!-- Subtítulo da seção -->
+                <pre><code>console.log(document.cookie);</code></pre>
+                <!-- Código pré-formatado mostrando sintaxe de leitura -->
+            </div>
+            <div class="code-box">
+                <!-- Caixa com código de exemplo de deletar cookie -->
+                <h3>Deletar um Cookie:</h3>
+                <!-- Subtítulo da seção -->
+                <pre><code>document.cookie = "nome=; max-age=0; path=/";</code></pre>
+                <!-- Código pré-formatado mostrando sintaxe de deleção -->
+            </div>
+        </section>
+
+        <!-- Seção de Teste: Console ao Vivo -->
+        <section class="action-section">
+            <h2>🧪 Teste no Console</h2>
+            <!-- Título da seção de teste -->
+            <div class="console-output">
+                <!-- Container do console -->
+                <div class="console-header">📜 Todos os Cookies (document.cookie):</div>
+                <!-- Header do console mostrando o que será exibido -->
+                <div id="consoleOutput" class="console-text">
+                    <!-- Container onde o conteúdo de document.cookie será exibido -->
+                    Nenhum cookie armazenado
+                    <!-- Mensagem inicial do console -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Rodapé da Página -->
+        <footer>
+            <!-- Footer com informações de rodapé -->
+            <p>Criado por: Marjorie S. Garcia | 🍪 Aprenda sobre Cookies!</p>
+            <!-- Texto informativo no rodapé -->
+        </footer>
+    </div>
+
+    <!-- Scripts JavaScript -->
+    <script src="script.js"></script>
+    <!-- Importa arquivo JavaScript com toda lógica de funcionalidade -->
+</body>
+</html>
